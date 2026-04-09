@@ -1,0 +1,9 @@
+class Main {
+    function void main() {
+        var DrawingApp dApp;
+        let dApp = DrawingApp.new();
+        do dApp.run();
+        do dApp.dispose();
+        return;
+    }
+}

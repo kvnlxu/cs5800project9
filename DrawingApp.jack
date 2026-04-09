@@ -1,0 +1,74 @@
+class DrawingApp {
+    field int x, y;
+
+    constructor DrawingApp new() {
+        let x = 256;
+        let y = 128;
+        do Screen.drawPixel(x, y);
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void run() {
+        var char key;
+        var boolean exit;
+        let exit = false;
+
+        while (~exit) {
+            let key = Keyboard.keyPressed();
+
+            // 'q' to quit
+            if (key = 81) { let exit = true; }
+            
+            if (key = 131) { do moveUp(); }
+            if (key = 133) { do moveDown(); }
+            if (key = 130) { do moveLeft(); }
+            if (key = 132) { do moveRight(); }
+
+            // If 'c' is pressed, clear the screen
+            if (key = 67) {
+                do Screen.clearScreen();
+            }
+
+            do Sys.wait(10); 
+        }
+	do Screen.clearScreen();
+        return;
+    }
+
+    method void moveUp() {
+        if (y > 1) {
+            let y = y - 1;
+            do Screen.drawPixel(x, y);
+        }
+        return;
+    }
+
+    method void moveDown() {
+        if (y < 254) {
+            let y = y + 1;
+            do Screen.drawPixel(x, y);
+        }
+        return;
+    }
+
+    method void moveLeft() {
+        if (x > 1) {
+            let x = x - 1;
+            do Screen.drawPixel(x, y);
+        }
+        return;
+    }
+
+    method void moveRight() {
+        if (x < 510) {
+            let x = x + 1;
+            do Screen.drawPixel(x, y);
+        }
+        return;
+    }
+}
